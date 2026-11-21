@@ -58,23 +58,30 @@ const services: { icon: LucideIcon; title: string; text: string }[] = [
 
 const projects = [
   {
+    title: "Terrano Group",
+    tags: ["Arquitectura & Obra", "Web Corporativa", "Diseño & Video"],
+    text: "Sitio web corporativo integral para empresa de arquitectura, ingeniería y cantera en Salta. Incluye catálogo de proyectos 3D, presentación institucional en video y cotizador por WhatsApp.",
+    image: "/proyecto-terrano.png",
+    href: "https://terrano-group.vercel.app",
+  },
+  {
     title: "Veterinaria Dacor",
-    tags: ["Web", "Landing Page", "Diseño Responsivo"],
-    text: "Desarrollo de una landing page optimizada para conversión, diseñada para mostrar los servicios de la clínica de forma clara y rápida en dispositivos móviles.",
+    tags: ["Salud & Veterinaria", "Turnos Online", "Pet Shop"],
+    text: "Plataforma web con asistente interactivo de turnos clínicos, catálogo de farmacia y alimentos premium con pedidos directos a WhatsApp para clínica en Córdoba.",
     image: "/proyecto-veterinaria.png",
     href: "https://dacor-veterinaria.vercel.app",
   },
   {
     title: "Gomez Barber",
-    tags: ["Web", "Negocio Local", "Rendimiento"],
-    text: "Sitio web moderno para barbería local con tiempos de carga de milisegundos, facilitando el acceso a la información y el contacto directo de los clientes.",
+    tags: ["Negocio Local", "Reserva WhatsApp", "Carta de Precios"],
+    text: "Sitio web moderno con estética luxury barbershop en Barrio Güemes, Córdoba. Carta de cortes, perfilado con toalla caliente y reserva directa de turnos.",
     image: "/proyecto-barberia.png",
     href: "https://gomez-barber.vercel.app",
   },
   {
-    title: "Presencia Digital",
-    tags: ["Google Business", "SEO Local"],
-    text: "Configuración y gestión del perfil comercial para Librería-Papelería Creativa, mejorando la visibilidad en Google Maps y búsquedas locales.",
+    title: "Presencia Digital & SEO",
+    tags: ["Google Business", "SEO Local", "Posicionamiento"],
+    text: "Configuración, auditoría y posicionamiento de perfil comercial para Librería-Papelería Creativa, optimizando la visibilidad en Google Maps y búsquedas locales.",
     image: "/proyecto-seo.png",
     href: "https://maps.app.goo.gl/NUYp4x9Gj4X5GQeo6",
   },
@@ -481,7 +488,7 @@ function Portfolio() {
           <ScrollReveal>
             <SectionTitle>Portafolio</SectionTitle>
           </ScrollReveal>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-8 md:grid-cols-2">
             {projects.map(({ title, tags, text, image, href }, i) => (
               <ScrollReveal key={title} delay={i * 150}>
                 <a
