@@ -3,21 +3,18 @@
 import {
   ArrowRight,
   BadgeDollarSign,
-  CheckCircle2,
-  Globe2,
   Layers,
   Lock,
   MessageSquareShare,
   Search,
-  ShieldCheck,
   Smartphone,
-  Sparkles,
   Zap,
 } from "lucide-react";
 import ScrollReveal from "./scroll-reveal";
 
 const FEATURES = [
   {
+    num: "01",
     icon: Layers,
     title: "Hasta 4 secciones",
     description:
@@ -25,6 +22,7 @@ const FEATURES = [
     badge: "Estructura clara",
   },
   {
+    num: "02",
     icon: Smartphone,
     title: "Diseño adaptado a celulares y tablets",
     description:
@@ -32,6 +30,7 @@ const FEATURES = [
     badge: "100% Mobile First",
   },
   {
+    num: "03",
     icon: MessageSquareShare,
     title: "Formulario de contacto y redes integradas",
     description:
@@ -39,6 +38,7 @@ const FEATURES = [
     badge: "Contacto directo",
   },
   {
+    num: "04",
     icon: Zap,
     title: "Velocidad optimizada",
     description:
@@ -46,6 +46,7 @@ const FEATURES = [
     badge: "Carga instantánea",
   },
   {
+    num: "05",
     icon: Search,
     title: "SEO básico para Google",
     description:
@@ -53,19 +54,12 @@ const FEATURES = [
     badge: "Posicionamiento",
   },
   {
+    num: "06",
     icon: Lock,
     title: "Hosting y certificado SSL incluidos",
     description:
       "Tu sitio web publicado en servidores rápidos, seguro con candado HTTPS y alta disponibilidad garantizada.",
     badge: "Seguridad & Nube",
-  },
-  {
-    icon: BadgeDollarSign,
-    title: "Pago único. Sin cuota mensual",
-    description:
-      "Sin cuotas mensuales por la página. Pagás una sola vez por el desarrollo y el sitio web queda 100% en tus manos.",
-    badge: "Cero mensualidades",
-    highlight: true,
   },
 ];
 
@@ -74,101 +68,92 @@ export default function LandingFeatures() {
     "https://wa.me/5493875094662?text=Hola%20Lautaro%2C%20quiero%20cotizar%20una%20landing%20page%20para%20mi%20negocio";
 
   return (
-    <section id="que-incluye" className="scroll-mt-16 bg-white py-24 sm:py-32 border-b border-zinc-200">
+    <section
+      id="que-incluye"
+      className="scroll-mt-16 border-b border-[#D8D3C8] bg-white py-24 sm:py-28"
+    >
       <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
-        {/* Encabezado */}
-        <div className="max-w-3xl">
-          <ScrollReveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-50 px-3.5 py-1 text-xs font-bold text-orange-700">
-              <Sparkles className="size-3.5 text-orange-500" />
-              TRANSPARENCIA TOTAL • TODO INCLUIDO
-            </div>
-          </ScrollReveal>
+        <div className="grid gap-14 lg:grid-cols-[0.95fr_1.25fr] lg:items-start">
+          {/* Columna izquierda: Título + Garantía de Pago Único */}
+          <div className="lg:sticky lg:top-24">
+            <ScrollReveal>
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#EA580C]">
+                03 / Transparencia total · Todo incluido
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#141412] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
+                ¿Qué incluye tu Landing Page?
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#5C584F] sm:text-lg">
+                Esto es exactamente lo que te entrego cuando creamos tu página web: una herramienta
+                lista para vender, rápida y sin letra chica.
+              </p>
+            </ScrollReveal>
 
-          <ScrollReveal delay={100}>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-5xl">
-              ¿Qué incluye tu Landing Page?
-            </h2>
-          </ScrollReveal>
-
-          <ScrollReveal delay={150}>
-            <p className="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg">
-              Esto es exactamente lo que te entrego cuando creamos tu página web: una herramienta lista para
-              vender, rápida y sin letra chica.
-            </p>
-          </ScrollReveal>
-        </div>
-
-        {/* Grilla de Características */}
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature, idx) => {
-            const Icon = feature.icon;
-            const isHighlight = feature.highlight;
-
-            return (
-              <ScrollReveal key={feature.title} delay={idx * 80}>
-                <div
-                  className={`group relative flex h-full flex-col justify-between rounded-3xl border p-8 transition-all duration-300 ${
-                    isHighlight
-                      ? "border-orange-500/40 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/40 shadow-md hover:border-orange-500 hover:shadow-xl lg:col-span-3 lg:flex-row lg:items-center"
-                      : "border-zinc-200 bg-white hover:-translate-y-1 hover:border-zinc-300 hover:shadow-lg"
-                  }`}
-                >
-                  <div className={isHighlight ? "lg:max-w-3xl" : ""}>
-                    <div className="flex items-center justify-between">
-                      <div
-                        className={`flex size-12 items-center justify-center rounded-2xl border transition duration-300 ${
-                          isHighlight
-                            ? "border-orange-200 bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md shadow-orange-500/20"
-                            : "border-zinc-100 bg-zinc-50 text-zinc-900 group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white"
-                        }`}
-                      >
-                        <Icon className="size-6" strokeWidth={1.8} />
-                      </div>
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                          isHighlight
-                            ? "bg-orange-100 text-orange-800 border border-orange-200"
-                            : "bg-zinc-50 border border-zinc-200 text-zinc-600"
-                        }`}
-                      >
-                        {feature.badge}
-                      </span>
-                    </div>
-
-                    <h3
-                      className={`mt-6 font-bold tracking-tight text-zinc-900 ${
-                        isHighlight ? "text-2xl sm:text-3xl" : "text-xl"
-                      }`}
-                    >
-                      {feature.title}
-                    </h3>
-                    <p
-                      className={`mt-3 leading-relaxed text-zinc-600 ${
-                        isHighlight ? "text-base sm:text-lg" : "text-sm"
-                      }`}
-                    >
-                      {feature.description}
-                    </p>
+            <ScrollReveal delay={120}>
+              <div className="mt-8 rounded-2xl border border-[#141412] bg-[#141412] p-7 text-white">
+                <div className="flex items-center justify-between">
+                  <div className="flex size-10 items-center justify-center rounded-lg bg-[#EA580C] text-white">
+                    <BadgeDollarSign className="size-5" strokeWidth={2} />
                   </div>
-
-                  {isHighlight && (
-                    <div className="mt-8 lg:mt-0 lg:ml-8 flex shrink-0 items-center">
-                      <a
-                        href={quoteUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-7 py-4 text-base font-bold text-white shadow-lg shadow-orange-500/25 transition duration-300 hover:-translate-y-0.5 hover:from-orange-600 hover:to-amber-600 hover:shadow-xl hover:shadow-orange-500/30 w-full sm:w-auto"
-                      >
-                        <span>Pedir presupuesto</span>
-                        <ArrowRight className="size-4" />
-                      </a>
-                    </div>
-                  )}
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#F97316]">
+                    Cero mensualidades
+                  </span>
                 </div>
-              </ScrollReveal>
-            );
-          })}
+
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-white">
+                  Pago único. Sin cuota mensual
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                  Sin cuotas mensuales por la página. Pagás una sola vez por el desarrollo y el
+                  sitio web queda 100% en tus manos.
+                </p>
+
+                <a
+                  href={quoteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#EA580C] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#D94E08]"
+                >
+                  <span>Pedir presupuesto</span>
+                  <ArrowRight className="size-4" />
+                </a>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Columna derecha: Lista técnica numerada */}
+          <div className="divide-y divide-[#D8D3C8] border-y border-[#D8D3C8]">
+            {FEATURES.map((feature, idx) => {
+              const Icon = feature.icon;
+              return (
+                <ScrollReveal key={feature.title} delay={idx * 60}>
+                  <div className="group flex items-start gap-5 py-6 sm:gap-6 sm:py-7">
+                    <span className="mt-1 font-mono text-xs font-semibold text-[#78746A] group-hover:text-[#EA580C]">
+                      {feature.num}
+                    </span>
+
+                    <div className="flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-display text-lg font-bold tracking-tight text-[#141412] sm:text-xl">
+                          {feature.title}
+                        </h3>
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#78746A]">
+                          {feature.badge}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-[#5C584F]">
+                        {feature.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-0.5 hidden size-10 shrink-0 items-center justify-center rounded-lg border border-[#E5E0D5] bg-[#F6F4EF] text-[#141412] transition group-hover:border-[#EA580C] group-hover:bg-[#EA580C] group-hover:text-white sm:flex">
+                      <Icon className="size-4" strokeWidth={1.8} />
+                    </div>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

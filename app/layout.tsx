@@ -1,8 +1,27 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const font = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" });
+const displayFont = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const sansFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
+});
+
+const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+  weight: ["400", "500", "600"],
+});
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -14,7 +33,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "STL — Soluciones Tecnológicas Lautaro | Desarrollo Web & IT",
   description:
-    "Soluciones Tecnológicas Lautaro (STL). Páginas web de ultra alto rendimiento, ciberseguridad y tecnología para tu negocio. Pago único, hosting y SSL incluidos.",
+    "Soluciones Tecnológicas Lautaro (STL). Webs de alto rendimiento, sistemas con stock y soporte IT bajo modelo SaaS con hosting, seguridad y mejoras continuas, más tarjetas interactivas de pago único.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -32,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "STL — Soluciones Tecnológicas Lautaro",
     title: "STL — Soluciones Tecnológicas Lautaro | Desarrollo Web & IT",
     description:
-      "Páginas web de ultra alto rendimiento, ciberseguridad y tecnología para tu negocio. Carga instantánea, hosting y SSL incluidos. Pago único.",
+      "Webs de alto rendimiento, catálogos con stock y soluciones IT en modelo SaaS (hosting, SSL, soporte y mejoras incluidas), además de tarjetas interactivas de pago único.",
     images: [
       {
         url: "/og-image.png",
@@ -59,8 +78,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className="scroll-smooth">
-      <body className={`${font.className} bg-white text-zinc-900 antialiased`}>
+    <html
+      lang="es"
+      className={`scroll-smooth ${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+    >
+      <body className="bg-[#F6F4EF] text-[#141412] font-sans antialiased selection:bg-[#EA580C] selection:text-white">
         {children}
       </body>
     </html>

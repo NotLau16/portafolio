@@ -2,137 +2,117 @@
 
 import { useState } from "react";
 import {
-  ArrowRight,
-  CheckCircle2,
-  Code2,
-  Gift,
+  Check,
+  ChevronDown,
   Globe,
-  Heart,
-  Laptop,
-  Layers,
+  Lock,
   PackageSearch,
   Radio,
-  RotateCcw,
-  ShieldAlert,
   ShieldCheck,
   Smartphone,
-  Sparkles,
-  TrendingUp,
-  Zap,
+  Wifi,
+  X,
   type LucideIcon,
 } from "lucide-react";
-import ScrollReveal from "./scroll-reveal";
 
 interface ServiceItem {
   id: string;
+  num: string;
   icon: LucideIcon;
   title: string;
-  text: string;
-  badge: string;
-  accentColor: string;
+  summary: string;
+  billing: string;
   details: string[];
-  animationType: "web" | "stock" | "security" | "nfc" | "cards";
+  previewType: "web" | "stock" | "security" | "nfc";
 }
 
 const servicesData: ServiceItem[] = [
   {
     id: "web",
+    num: "01",
     icon: Globe,
-    title: "Desarrollo Web de Alto Rendimiento",
-    text: "Landing pages y aplicaciones desarrolladas con Next.js y React para tiempos de carga en milisegundos y máximo SEO.",
-    badge: "Ultra Velocidad & SEO",
-    accentColor: "orange",
+    title: "Webs & Landings de Alto Rendimiento",
+    summary:
+      "Sitios rápidos pensados para convertir visitas de Google e Instagram en consultas reales por WhatsApp.",
+    billing: "Plan SaaS · Hosting, SSL y cambios incluidos",
     details: [
-      "Puntuación 100/100 en Google Lighthouse",
-      "Optimización para móviles y computadoras",
-      "Diseño moderno enfocado en ventas y contactos",
+      "Carga en milisegundos para no perder tráfico pago",
+      "SEO técnico listo para posicionarte en búsquedas locales",
+      "Actualizaciones, mantenimiento y soporte incluidos mes a mes",
     ],
-    animationType: "web",
+    previewType: "web",
   },
   {
     id: "stock",
+    num: "02",
     icon: PackageSearch,
-    title: "Catálogos de Productos con Gestión de Stock",
-    text: "Páginas de catálogo con inventario en tiempo real. Cuenta ventas automáticas, avisa cuándo reponer y descuenta stock solo.",
-    badge: "Automatización & Ventas",
-    accentColor: "emerald",
+    title: "Catálogos Online con Control de Stock",
+    summary:
+      "Mostrá tus productos disponibles en tiempo real con pedidos a WhatsApp y descuento automático de inventario.",
+    billing: "Plan SaaS · Sistema siempre sincronizado",
     details: [
-      "Catálogo interactivo conectado a WhatsApp",
-      "Actualización de stock automática al vender",
-      "Alertas automáticas de reposición de mercadería",
+      "Tu cliente ve solo lo que tenés en stock",
+      "Descuento automático y alertas cuando toca reponer",
+      "Evolución continua del sistema sin pagar desarrollos extra",
     ],
-    animationType: "stock",
+    previewType: "stock",
   },
   {
     id: "security",
+    num: "03",
     icon: ShieldCheck,
-    title: "Soluciones IT y Ciberseguridad",
-    text: "Auditoría, configuración y blindaje de redes Wi-Fi y computadoras para oficinas y locales comerciales sin caídas ni vulnerabilidades.",
-    badge: "Seguridad & Redes",
-    accentColor: "indigo",
+    title: "Infraestructura IT & Ciberseguridad",
+    summary:
+      "Redes Wi-Fi estables, segmentadas y equipos protegidos para que la operación de tu local nunca se frene.",
+    billing: "Plan SaaS · Monitoreo y soporte continuo",
     details: [
-      "Blindaje contra accesos no autorizados",
-      "Redes Wi-Fi comerciales estables y seguras",
-      "Mantenimiento preventivo de equipos y backups",
+      "Red de clientes aislada de tus cajas y sistemas",
+      "Hardening de accesos y copias de seguridad automáticas",
+      "Soporte preventivo ante fallas o cambios en el local",
     ],
-    animationType: "security",
+    previewType: "security",
   },
   {
     id: "nfc",
+    num: "04",
     icon: Smartphone,
-    title: "Automatización y Experiencia Física (NFC)",
-    text: "Modernizo la experiencia de tus clientes con tecnología NFC: menú digital, clave Wi-Fi o redes sociales con solo apoyar el celular.",
-    badge: "Un Toque & Sin Apps",
-    accentColor: "violet",
+    title: "Experiencia Física con Etiquetas NFC",
+    summary:
+      "Conectá mesas o mostradores a tu menú, Wi-Fi o reseñas de Google con solo acercar el celular.",
+    billing: "Plan SaaS · Enlaces y métricas administradas",
     details: [
-      "Funciona en cualquier celular moderno sin instalar apps",
-      "Ideal para cartas de bares, comercios y hoteles",
-      "Reseñas en Google Maps en un segundo",
+      "Funciona al instante en iOS y Android sin apps",
+      "Cambiamos el destino cuando quieras sin reimprimir nada",
+      "Ideal para bares, estudios, clínicas y comercios",
     ],
-    animationType: "nfc",
-  },
-  {
-    id: "cards",
-    icon: Gift,
-    title: "Tarjetas & Experiencias Web Interactivas",
-    text: "Regalos y páginas interactivas a medida para cumpleaños, 14 de febrero, aniversarios o cartas sorpresa con música y animaciones.",
-    badge: "Nicho Exclusivo & Emoción",
-    accentColor: "rose",
-    details: [
-      "Candados con clave secreta y música personalizada",
-      "Sobres 3D, fotos polaroid y cupones canjeables",
-      "Diseños únicos que no se marchitan ni se pierden",
-    ],
-    animationType: "cards",
+    previewType: "nfc",
   },
 ];
 
-/* Simulación visual animada (tipo mini video/GIF interactivo) para cada reverso */
-function ServiceAnimation({ type }: { type: ServiceItem["animationType"] }) {
+function ServicePreview({ type }: { type: ServiceItem["previewType"] }) {
+  const [stockCount, setStockCount] = useState(3);
+  const [nfcTapped, setNfcTapped] = useState(false);
+
   if (type === "web") {
     return (
-      <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-zinc-950 p-3 font-mono text-[11px] text-zinc-300 shadow-inner border border-zinc-800">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-1.5 text-zinc-500">
-          <div className="flex gap-1.5">
-            <span className="size-2 rounded-full bg-rose-500" />
-            <span className="size-2 rounded-full bg-amber-500" />
-            <span className="size-2 rounded-full bg-emerald-500" />
-          </div>
-          <span className="text-[10px] text-zinc-400">speed-test.dev</span>
+      <div className="rounded-lg border border-white/10 bg-[#181816] p-4 font-mono text-xs">
+        <div className="flex items-center justify-between text-[11px] text-zinc-400">
+          <span>VELOCIDAD & CONVERSIÓN</span>
+          <span className="text-emerald-400">0.18s</span>
         </div>
-        <div className="mt-2.5 space-y-1.5">
-          <div className="flex items-center justify-between">
-            <span className="text-zinc-400">Velocidad de carga:</span>
-            <span className="text-emerald-400 font-bold">0.18s ⚡</span>
+        <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+          <div className="rounded bg-[#111110] py-2">
+            <p className="text-sm font-bold text-[#F97316]">100</p>
+            <p className="text-[10px] text-zinc-500">SPEED</p>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-zinc-400">Google Lighthouse:</span>
-            <span className="text-emerald-400 font-bold">100 / 100</span>
+          <div className="rounded bg-[#111110] py-2">
+            <p className="text-sm font-bold text-[#F97316]">100</p>
+            <p className="text-[10px] text-zinc-500">SEO</p>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-            <div className="h-full w-full bg-gradient-to-r from-orange-500 to-amber-400 animate-pulse" />
+          <div className="rounded bg-[#111110] py-2">
+            <p className="text-sm font-bold text-emerald-400">24/7</p>
+            <p className="text-[10px] text-zinc-500">ONLINE</p>
           </div>
-          <p className="text-[10px] text-orange-400">✓ Cero plantillas lentas de WordPress</p>
         </div>
       </div>
     );
@@ -140,21 +120,22 @@ function ServiceAnimation({ type }: { type: ServiceItem["animationType"] }) {
 
   if (type === "stock") {
     return (
-      <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-zinc-950 p-3 font-mono text-[11px] text-zinc-300 shadow-inner border border-zinc-800">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-1.5 text-zinc-400">
-          <span className="text-emerald-400 font-semibold">● STOCK EN VIVO</span>
-          <span className="text-[10px] text-zinc-500">Auto-Sync</span>
+      <div className="rounded-lg border border-white/10 bg-[#181816] p-4 font-mono text-xs">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="text-zinc-400">INVENTARIO EN VIVO</span>
+          <button
+            type="button"
+            onClick={() => setStockCount((c) => (c > 0 ? c - 1 : 5))}
+            className="rounded border border-[#EA580C]/40 bg-[#EA580C]/15 px-2 py-0.5 text-[10px] font-semibold text-[#F97316] transition hover:bg-[#EA580C] hover:text-white"
+          >
+            {stockCount > 0 ? "Simular venta" : "Reponer"}
+          </button>
         </div>
-        <div className="mt-2 space-y-1.5">
-          <div className="flex items-center justify-between rounded bg-zinc-900/90 px-2 py-1">
-            <span>Remera Oversize:</span>
-            <span className="text-zinc-200">24 unid.</span>
-          </div>
-          <div className="flex items-center justify-between rounded bg-zinc-900/90 px-2 py-1">
-            <span className="text-amber-300">Zapatillas Urban:</span>
-            <span className="font-bold text-amber-400 animate-pulse">2 unid. ⚠️ Reponer</span>
-          </div>
-          <p className="text-[10px] text-emerald-400">✓ Venta registrada vía WhatsApp</p>
+        <div className="mt-3 flex items-center justify-between rounded bg-[#111110] px-3 py-2">
+          <span className="text-zinc-300">Zapatillas Urban</span>
+          <span className={stockCount <= 2 ? "text-amber-400" : "text-emerald-400"}>
+            {stockCount} unid.{stockCount <= 2 ? " · Reponer" : ""}
+          </span>
         </div>
       </div>
     );
@@ -162,189 +143,181 @@ function ServiceAnimation({ type }: { type: ServiceItem["animationType"] }) {
 
   if (type === "security") {
     return (
-      <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-zinc-950 p-3 font-mono text-[11px] text-zinc-300 shadow-inner border border-zinc-800">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-1.5 text-zinc-400">
-          <span className="text-indigo-400 font-semibold">● FIREWALL ACTIVO</span>
-          <span className="text-[10px] text-emerald-400">100% Blindado</span>
+      <div className="rounded-lg border border-white/10 bg-[#181816] p-4 font-mono text-xs">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="text-zinc-400">RED DEL COMERCIO</span>
+          <span className="text-emerald-400">BLINDADA</span>
         </div>
-        <div className="mt-2.5 flex items-center justify-center gap-3">
-          <div className="relative flex size-12 items-center justify-center rounded-full bg-indigo-950/70 border border-indigo-500/50">
-            <ShieldCheck className="size-6 text-indigo-400" />
-            <div className="absolute inset-0 rounded-full border border-indigo-400/30 animate-ping" />
+        <div className="mt-3 space-y-1.5 text-[11px] text-zinc-300">
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <Wifi className="size-3.5 text-[#F97316]" /> Red Clientes / Caja
+            </span>
+            <span className="text-emerald-400">Aislada</span>
           </div>
-          <div className="space-y-1 text-[10px]">
-            <p className="text-emerald-400">✓ Red Wi-Fi aislada</p>
-            <p className="text-zinc-400">✓ 0 puertos expuestos</p>
-            <p className="text-zinc-400">✓ Backups programados</p>
+          <div className="flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <Lock className="size-3.5 text-[#F97316]" /> Backups & Firewall
+            </span>
+            <span className="text-emerald-400">Activos</span>
           </div>
         </div>
       </div>
     );
   }
 
-  if (type === "nfc") {
-    return (
-      <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-zinc-950 p-3 font-mono text-[11px] text-zinc-300 shadow-inner border border-zinc-800">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-1.5 text-zinc-400">
-          <span className="text-violet-400 font-semibold">● CONEXIÓN NFC</span>
-          <span className="text-[10px] text-zinc-500">Un Toque</span>
-        </div>
-        <div className="mt-2 flex items-center justify-around">
-          <div className="flex flex-col items-center">
-            <Radio className="size-6 text-violet-400 animate-pulse" />
-            <span className="text-[9px] text-zinc-400">Tarjeta NFC</span>
-          </div>
-          <ArrowRight className="size-4 text-violet-400 animate-bounce" />
-          <div className="flex flex-col items-center">
-            <Smartphone className="size-6 text-emerald-400" />
-            <span className="text-[9px] text-zinc-400">Abre tu Menú</span>
-          </div>
-        </div>
-        <p className="mt-2 text-center text-[10px] text-violet-300">Sin descargar ninguna aplicación</p>
-      </div>
-    );
-  }
-
-  // Cards
   return (
-    <div className="relative h-32 w-full overflow-hidden rounded-2xl bg-zinc-950 p-3 font-mono text-[11px] text-zinc-300 shadow-inner border border-zinc-800">
-      <div className="flex items-center justify-between border-b border-zinc-800 pb-1.5 text-zinc-400">
-        <span className="text-rose-400 font-semibold">● EXPERIENCIA WEB</span>
-        <span className="text-[10px] text-amber-400">Sorpresa 3D</span>
+    <div className="rounded-lg border border-white/10 bg-[#181816] p-4 font-mono text-xs">
+      <div className="flex items-center justify-between text-[11px]">
+        <span className="text-zinc-400">MOSTRADOR NFC</span>
+        <button
+          type="button"
+          onClick={() => setNfcTapped((v) => !v)}
+          className="rounded border border-[#EA580C]/40 bg-[#EA580C]/15 px-2 py-0.5 text-[10px] font-semibold text-[#F97316] transition hover:bg-[#EA580C] hover:text-white"
+        >
+          {nfcTapped ? "Reiniciar" : "Probar toque"}
+        </button>
       </div>
-      <div className="mt-2 flex items-center justify-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-2xl bg-rose-950/70 text-rose-400 border border-rose-500/40 animate-pulse">
-          <Heart className="size-5 fill-current" />
-        </div>
-        <div className="text-[10px] space-y-1">
-          <p className="text-pink-300">💌 Sobre 3D + Dedicatoria</p>
-          <p className="text-amber-300">🎵 Canción personalizada</p>
-          <p className="text-emerald-300">🎉 Confetti interactivo</p>
-        </div>
+      <div className="mt-3 flex items-center gap-3 rounded bg-[#111110] px-3 py-2">
+        <Radio className={`size-4 ${nfcTapped ? "text-emerald-400" : "text-[#F97316]"}`} />
+        <span className="text-zinc-200">
+          {nfcTapped ? "Menú / Reseñas abiertas en 1 segundo" : "Acercá el celular a la tarjeta"}
+        </span>
       </div>
     </div>
   );
 }
 
 export default function ServicesFlip() {
-  const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const activeService = servicesData.find((s) => s.id === activeId) ?? null;
 
-  const toggleFlip = (id: string) => {
-    setFlippedCards((prev) => ({ ...prev, [id]: !prev[id] }));
+  const toggleService = (id: string) => {
+    setActiveId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {servicesData.map((service, i) => {
-        const isFlipped = !!flippedCards[service.id];
-        const Icon = service.icon;
+    <div
+      className={`mt-10 grid gap-8 lg:items-start ${
+        activeService ? "lg:grid-cols-[1.05fr_0.95fr]" : "lg:grid-cols-1"
+      }`}
+    >
+      {/* Selector minimalista de 4 servicios SaaS */}
+      <div className="divide-y divide-[#D8D3C8] border-y border-[#D8D3C8]">
+        {servicesData.map((service) => {
+          const isSelected = service.id === activeId;
+          const Icon = service.icon;
 
-        return (
-          <ScrollReveal key={service.id} delay={i * 120}>
-            {/* Contenedor Flip Card con perspectiva 3D */}
-            <div
-              className="relative h-[380px] w-full cursor-pointer select-none"
-              style={{ perspective: "1000px" }}
-              onClick={() => toggleFlip(service.id)}
-            >
-              <div
-                className="relative h-full w-full rounded-3xl transition-transform duration-700 shadow-sm hover:shadow-xl"
-                style={{
-                  transformStyle: "preserve-3d",
-                  transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
-                }}
+          return (
+            <div key={service.id}>
+              <button
+                type="button"
+                aria-expanded={isSelected}
+                onClick={() => toggleService(service.id)}
+                className={`group flex w-full items-center justify-between gap-4 py-5 text-left transition ${
+                  isSelected ? "bg-white px-4" : "px-1 hover:bg-white/60 hover:px-4"
+                }`}
               >
-                {/* ──────── CARA FRONTAL ──────── */}
-                <div
-                  className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-zinc-200 bg-white p-8 transition hover:border-orange-500/40"
-                  style={{
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden",
-                  }}
-                >
+                <div className="flex items-baseline gap-4">
+                  <span
+                    className={`font-mono text-xs font-semibold ${
+                      isSelected ? "text-[#EA580C]" : "text-[#78746A]"
+                    }`}
+                  >
+                    {service.num}
+                  </span>
                   <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex size-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 border border-orange-100 transition group-hover:bg-gradient-to-r group-hover:from-orange-500 group-hover:to-amber-500 group-hover:text-white">
-                        <Icon className="size-6" strokeWidth={1.75} />
-                      </div>
-                      <span className="rounded-full bg-zinc-50 border border-zinc-200 px-3 py-1 text-xs font-semibold text-zinc-600">
-                        {service.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-6 text-xl font-bold tracking-tight text-zinc-900 leading-snug">
+                    <h3 className="font-display text-lg font-bold tracking-tight text-[#141412]">
                       {service.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-                      {service.text}
+                    <p className="mt-1 text-sm text-[#5C584F]">{service.summary}</p>
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2.5">
+                  <Icon
+                    className={`size-4 transition ${
+                      isSelected ? "text-[#EA580C]" : "text-[#78746A] group-hover:text-[#141412]"
+                    }`}
+                    strokeWidth={1.8}
+                  />
+                  <ChevronDown
+                    className={`size-4 transition-transform duration-200 ${
+                      isSelected ? "rotate-180 text-[#EA580C]" : "text-[#78746A]"
+                    }`}
+                  />
+                </div>
+              </button>
+
+              {/* Detalle inline en mobile */}
+              {isSelected && (
+                <div className="mb-4 rounded-xl bg-[#141412] p-5 text-white lg:hidden">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#F97316]">
+                      {service.billing}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveId(null)}
+                      aria-label="Cerrar detalle"
+                      className="rounded-md p-1 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+                    >
+                      <X className="size-4" />
+                    </button>
                   </div>
-
-                  {/* Indicador para dar vuelta */}
-                  <div className="mt-6 flex items-center justify-between border-t border-zinc-100 pt-4 text-xs font-semibold text-orange-600">
-                    <span className="flex items-center gap-1.5">
-                      <RotateCcw className="size-3.5 transition group-hover:rotate-180" />
-                      Tocar para ver demo & detalles
-                    </span>
-                    <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[11px] text-orange-700 font-bold">
-                      Girar
-                    </span>
+                  <div className="mt-3">
+                    <ServicePreview type={service.previewType} />
                   </div>
+                  <ul className="mt-4 space-y-2">
+                    {service.details.map((detail) => (
+                      <li key={detail} className="flex items-start gap-2 text-xs text-zinc-300">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-[#F97316]" />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                {/* ──────── CARA TRASERA (REVERSO INTERACTIVO) ──────── */}
-                <div
-                  className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-zinc-800 bg-zinc-950 p-7 text-white"
-                  style={{
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden",
-                    transform: "rotateY(180deg)",
-                  }}
-                >
-                  <div>
-                    <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
-                      <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
-                        {service.title}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleFlip(service.id);
-                        }}
-                        className="flex items-center gap-1 text-xs text-zinc-400 hover:text-white"
-                      >
-                        <RotateCcw className="size-3" />
-                        Volver
-                      </button>
-                    </div>
-
-                    {/* Mini Video / Animación interactiva en vivo */}
-                    <div className="mt-3.5">
-                      <ServiceAnimation type={service.animationType} />
-                    </div>
-
-                    {/* Lista de beneficios */}
-                    <ul className="mt-3.5 space-y-1.5">
-                      {service.details.map((detail, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-xs text-zinc-300">
-                          <CheckCircle2 className="size-3.5 shrink-0 text-emerald-400 mt-0.5" />
-                          <span>{detail}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500 pt-2 border-t border-zinc-800/80">
-                    <span>STL Soluciones Tecnológicas</span>
-                    <span className="text-orange-400 font-medium">Tocá para voltear</span>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
-          </ScrollReveal>
-        );
-      })}
+          );
+        })}
+      </div>
+
+      {/* Panel de detalle SaaS (Desktop) */}
+      {activeService && (
+        <div className="hidden rounded-xl border border-[#2A2926] bg-[#141412] p-7 text-white lg:block">
+          <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#F97316]">
+              {activeService.num} · {activeService.billing}
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveId(null)}
+              aria-label="Cerrar detalle"
+              className="inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-[11px] text-zinc-400 transition hover:bg-white/10 hover:text-white"
+            >
+              <X className="size-3.5" />
+              Cerrar
+            </button>
+          </div>
+
+          <h4 className="mt-5 font-display text-xl font-bold text-white">{activeService.title}</h4>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">{activeService.summary}</p>
+
+          <div className="mt-5">
+            <ServicePreview type={activeService.previewType} />
+          </div>
+
+          <ul className="mt-5 space-y-2 border-t border-white/10 pt-5">
+            {activeService.details.map((detail) => (
+              <li key={detail} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                <Check className="mt-0.5 size-4 shrink-0 text-[#F97316]" />
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
