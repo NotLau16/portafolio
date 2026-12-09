@@ -42,7 +42,7 @@ const projects = [
     title: "Terrano Group",
     category: "Arquitectura & Obra · Salta",
     text: "Web corporativa con catálogo de proyectos 3D, video institucional y cotizador directo a WhatsApp.",
-    image: "/proyecto-terrano.png",
+    image: "/proyecto-terrano-v2.png",
     href: "https://terrano-group.vercel.app",
   },
   {
@@ -51,7 +51,7 @@ const projects = [
     title: "Gomez Barber",
     category: "Negocio Local · Barrio Güemes",
     text: "Carta de servicios, estética luxury barbershop y reserva directa de turnos sin fricción.",
-    image: "/proyecto-barberia.png",
+    image: "/proyecto-barberia-v2.png",
     href: "https://gomez-barber.vercel.app",
   },
   {
