@@ -176,7 +176,7 @@ export default function ContactSection() {
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <div className="flex items-center gap-2.5">
             <Image
-              src="/logo-stl.png"
+              src="/logo-stl-v2.png"
               alt="Logo STL"
               width={28}
               height={28}

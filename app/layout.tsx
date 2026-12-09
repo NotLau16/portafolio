@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
       { url: "/icon.png", type: "image/png", sizes: "96x96" },
-      { url: "/logo-stl.png", type: "image/png", sizes: "512x512" },
+      { url: "/logo-stl-v2.png", type: "image/png", sizes: "512x512" },
     ],
     apple: [
       { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
         alt: "STL — Soluciones Tecnológicas Lautaro",
       },
       {
-        url: "/logo-stl.png",
+        url: "/logo-stl-v2.png",
         width: 512,
         height: 512,
         alt: "Logo STL",

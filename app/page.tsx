@@ -152,7 +152,7 @@ function Container({ children }: { children: ReactNode }) {
 function LogoSTL({ className }: { className?: string }) {
   return (
     <Image
-      src="/logo-stl.png"
+      src="/logo-stl-v2.png"
       alt="Logo STL"
       width={48}
       height={48}
