@@ -65,12 +65,12 @@ const projects = [
   },
   {
     num: "04",
-    domain: "roma-sandwich.vercel.app",
+    domain: "romasandwich.com.ar",
     title: "Roma Sandwich",
     category: "Fábrica & Catering · Córdoba",
     text: "Web comercial con catálogo interactivo por categorías, armado de carrito de sándwiches y picadas, y presupuestos directos a WhatsApp.",
     image: "/proyecto-roma.png",
-    href: "https://roma-sandwich.vercel.app",
+    href: "https://romasandwich.com.ar",
   },
   {
     num: "05",
