@@ -82,7 +82,8 @@ const servicesData: ServiceItem[] = [
     summary:
       "Conectá mesas o mostradores a tu menú, Wi-Fi o reseñas de Google con solo acercar el celular.",
     billing: "Plan SaaS · Enlaces y métricas administradas",
-    bgImage: "/proyecto-barberia-v2.png",
+    bgImage: "/bg-etiquetas-nfc.jpg",
+    blurBg: true,
     details: [
       "Funciona al instante en iOS y Android sin apps",
       "Cambiamos el destino cuando quieras sin reimprimir nada",
@@ -230,7 +231,11 @@ export default function ServicesFlip() {
                   alt=""
                   fill
                   className={`object-cover transition-transform duration-700 group-hover:scale-[1.03] ${
-                    service.blurBg ? "scale-105 object-right blur-[3px]" : "object-center"
+                    service.blurBg
+                      ? service.id === "nfc"
+                        ? "scale-110 object-center blur-[3px]"
+                        : "scale-105 object-right blur-[3px]"
+                      : "object-center"
                   }`}
                 />
                 <div
