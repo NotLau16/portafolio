@@ -137,15 +137,7 @@ export default function HeroParallax() {
           opacity: fgOpacity,
         }}
       >
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-300 backdrop-blur-sm">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F97316] opacity-75" />
-            <span className="relative inline-flex size-2 rounded-full bg-[#EA580C]" />
-          </span>
-          <span>Lautaro Sánchez · Desarrollo Web & IT</span>
-        </div>
-
-        <h1 className="mt-8 max-w-4xl font-display text-4xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
+        <h1 className="max-w-4xl font-display text-4xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-[4.5rem]">
           Tecnología que hace vender más a tu negocio,{" "}
           <span className="text-[#F97316]">sin complicaciones técnicas.</span>
         </h1>
