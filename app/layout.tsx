@@ -82,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es"
       className={`scroll-smooth ${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
     >
-      <body className="bg-[#F6F4EF] text-[#141412] font-sans antialiased selection:bg-[#EA580C] selection:text-white">
+      <body className="bg-[#090A0C] text-[#F4F5F7] font-sans antialiased selection:bg-[#EA580C] selection:text-white">
         {children}
       </body>
     </html>

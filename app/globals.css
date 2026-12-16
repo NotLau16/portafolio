@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f4ef;
-  --foreground: #141412;
+  --background: #090a0c;
+  --foreground: #f4f5f7;
 }
 
 @theme inline {
@@ -17,6 +17,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
 h1,
@@ -26,41 +27,75 @@ h3,
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Blueprint architectural subtle grid */
+/* Outlined / Stroked Cinematic Typography */
+.text-outline-hero {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+}
+
+.text-outline-service {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.42);
+  transition: color 0.35s ease, -webkit-text-stroke 0.35s ease;
+}
+
+.group:hover .text-outline-service,
+.service-active .text-outline-service {
+  color: #ffffff;
+  -webkit-text-stroke: 0px transparent;
+}
+
+/* Subtle architectural grid */
 .bg-studio-grid {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: 56px 56px;
 }
 
-.bg-paper-grid {
-  background-image:
-    linear-gradient(to right, rgba(20, 20, 18, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 18, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Slow ambient zoom for hero backdrop */
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1.03);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroSlowZoom 24s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-zoom {
+    animation: none;
+  }
 }
 
 /* ───────────── Scroll Reveal Animations ───────────── */
 
 .sr-hidden {
   opacity: 0;
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .sr-from-up {
-  transform: translateY(28px);
+  transform: translateY(32px);
 }
 .sr-from-down {
-  transform: translateY(-28px);
+  transform: translateY(-32px);
 }
 .sr-from-left {
-  transform: translateX(-28px);
+  transform: translateX(-32px);
 }
 .sr-from-right {
-  transform: translateX(28px);
+  transform: translateX(32px);
 }
 
 .sr-visible {

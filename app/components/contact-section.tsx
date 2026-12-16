@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { Check, Copy, ExternalLink, Send } from "lucide-react";
+import { ArrowRight, Check, Copy, ExternalLink, Send } from "lucide-react";
 import ScrollReveal from "./scroll-reveal";
 
 const CONTACT_INFO = {
   phone: "+54 9 387 509-4662",
+  phoneRaw: "5493875094662",
   whatsappUrl:
     "https://wa.me/5493875094662?text=Hola%20Lautaro%2C%20quiero%20consultar%20por%20un%20plan%20SaaS",
   email: "lautaronsdb@gmail.com",
@@ -44,6 +45,7 @@ function GmailIcon({ className }: { className?: string }) {
 
 export default function ContactSection() {
   const [copiedType, setCopiedType] = useState<"phone" | "email" | null>(null);
+  const [quickMsg, setQuickMsg] = useState("");
   const [currentYear, setCurrentYear] = useState(2026);
 
   useEffect(() => {
@@ -56,31 +58,117 @@ export default function ContactSection() {
     setTimeout(() => setCopiedType(null), 2500);
   };
 
+  const handleQuickSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const message = quickMsg.trim()
+      ? `Hola Lautaro, te escribo por mi negocio: ${quickMsg.trim()}`
+      : "Hola Lautaro, quiero consultar por un plan SaaS";
+    window.open(
+      `https://wa.me/${CONTACT_INFO.phoneRaw}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
   return (
-    <footer id="contacto" className="scroll-mt-16 bg-[#111110] text-white">
-      <div className="mx-auto w-full max-w-5xl px-6 py-20 sm:px-8 sm:py-24">
-        <ScrollReveal>
-          <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-emerald-400">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-            </span>
-            05 / Contacto directo
-          </div>
+    <footer id="contacto" className="scroll-mt-16 border-t border-white/10 bg-[#090A0C] text-white">
+      <div className="mx-auto w-full max-w-6xl px-6 pb-10 pt-24 sm:px-8 sm:pt-28">
+        {/* Fila superior estilo editorial: consulta rápida + navegación */}
+        <div className="grid gap-14 lg:grid-cols-[1.25fr_0.75fr]">
+          <ScrollReveal>
+            <div>
+              <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-emerald-400">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                </span>
+                05 / Contacto directo
+              </div>
 
-          <h2 className="mt-4 max-w-2xl font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Hablemos de tu negocio.
-          </h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Escribime por WhatsApp o correo y armamos un plan a medida según lo que necesite tu
-            negocio hoy.
-          </p>
-        </ScrollReveal>
+              <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                Hablemos de tu negocio.
+              </h2>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {/* WhatsApp */}
-          <ScrollReveal delay={80}>
-            <div className="flex h-full flex-col justify-between rounded-xl border border-white/15 bg-[#181816] p-6 transition hover:border-[#25D366]/60">
+              {/* Input minimalista con borde inferior directo a WhatsApp */}
+              <form onSubmit={handleQuickSubmit} className="mt-8 max-w-lg">
+                <label
+                  htmlFor="quick-msg"
+                  className="block font-mono text-[11px] uppercase tracking-wider text-zinc-400"
+                >
+                  Contame brevemente qué necesitás hoy
+                </label>
+                <div className="mt-2 flex items-center border-b border-white/25 pb-2 transition-colors focus-within:border-[#F97316]">
+                  <input
+                    id="quick-msg"
+                    type="text"
+                    value={quickMsg}
+                    onChange={(e) => setQuickMsg(e.target.value)}
+                    placeholder="Ej: Web con catálogo para mi local..."
+                    className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none sm:text-base"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Enviar consulta por WhatsApp"
+                    className="ml-3 flex size-9 shrink-0 items-center justify-center rounded-full bg-[#EA580C] text-white transition hover:bg-[#D94E08]"
+                  >
+                    <ArrowRight className="size-4" />
+                  </button>
+                </div>
+              </form>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={100}>
+            <div className="grid grid-cols-2 gap-8 text-sm">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  Secciones
+                </p>
+                <ul className="mt-4 space-y-2.5 text-zinc-300">
+                  <li>
+                    <a href="#propuesta" className="transition hover:text-white">
+                      Propuesta
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#servicios" className="transition hover:text-white">
+                      Servicios SaaS
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#proyectos" className="transition hover:text-white">
+                      Proyectos
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#tarjetas" className="transition hover:text-white">
+                      Tarjetas Web
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  Ubicación
+                </p>
+                <p className="mt-4 leading-relaxed text-zinc-300">
+                  Salta & Córdoba,
+                  <br />
+                  Argentina
+                </p>
+                <p className="mt-4 font-mono text-xs text-[#F97316]">
+                  Atención directa mes a mes
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* Canales directos (WhatsApp & Gmail) */}
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <ScrollReveal delay={120}>
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/15 bg-[#121317] p-6 transition hover:border-[#25D366]/60">
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
@@ -92,7 +180,7 @@ export default function ContactSection() {
                   <span className="font-mono text-[11px] text-[#25D366]">RESPUESTA RÁPIDA</span>
                 </div>
 
-                <p className="mt-5 font-display text-2xl font-bold tracking-tight text-white">
+                <p className="mt-4 font-display text-2xl font-bold tracking-tight text-white">
                   {CONTACT_INFO.phone}
                 </p>
               </div>
@@ -102,7 +190,7 @@ export default function ContactSection() {
                   href={CONTACT_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-[#20ba59]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-[#20ba59]"
                 >
                   <WhatsAppIcon className="size-4" />
                   Abrir WhatsApp
@@ -112,7 +200,7 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={() => copyToClipboard(CONTACT_INFO.phone, "phone")}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#111110] px-4 py-2.5 text-xs font-semibold text-zinc-300 transition hover:border-white/35 hover:text-white"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#090A0C] px-4 py-2.5 text-xs font-semibold text-zinc-300 transition hover:border-white/35 hover:text-white"
                 >
                   {copiedType === "phone" ? (
                     <Check className="size-4 text-emerald-400" />
@@ -125,9 +213,8 @@ export default function ContactSection() {
             </div>
           </ScrollReveal>
 
-          {/* Gmail */}
-          <ScrollReveal delay={140}>
-            <div className="flex h-full flex-col justify-between rounded-xl border border-white/15 bg-[#181816] p-6 transition hover:border-[#EA4335]/60">
+          <ScrollReveal delay={180}>
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/15 bg-[#121317] p-6 transition hover:border-[#EA4335]/60">
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
@@ -139,7 +226,7 @@ export default function ContactSection() {
                   <span className="font-mono text-[11px] text-red-400">PROPUESTAS</span>
                 </div>
 
-                <p className="mt-5 break-all font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+                <p className="mt-4 break-all font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
                   {CONTACT_INFO.email}
                 </p>
               </div>
@@ -149,7 +236,7 @@ export default function ContactSection() {
                   href={CONTACT_INFO.gmailWebUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#EA4335] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#d9382b]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#EA4335] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#d9382b]"
                 >
                   <Send className="size-4" />
                   Redactar correo
@@ -159,7 +246,7 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={() => copyToClipboard(CONTACT_INFO.email, "email")}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#111110] px-4 py-2.5 text-xs font-semibold text-zinc-300 transition hover:border-white/35 hover:text-white"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#090A0C] px-4 py-2.5 text-xs font-semibold text-zinc-300 transition hover:border-white/35 hover:text-white"
                 >
                   {copiedType === "email" ? (
                     <Check className="size-4 text-emerald-400" />
@@ -173,23 +260,26 @@ export default function ContactSection() {
           </ScrollReveal>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <div className="flex items-center gap-2.5">
+        {/* Logotipo gigante de ancho completo al pie (estilo TikTok FIND) */}
+        <div className="mt-20 select-none overflow-hidden border-t border-white/10 pt-10 text-center">
+          <div className="flex items-center justify-center gap-4 sm:gap-6">
             <Image
               src="/logo-stl-v2.png"
               alt="Logo STL"
-              width={28}
-              height={28}
-              className="size-7 rounded-md object-cover"
+              width={96}
+              height={96}
+              className="size-12 rounded-2xl object-cover sm:size-20"
             />
-            <span className="font-display text-sm font-bold text-white">
-              Soluciones Tecnológicas Lautaro
+            <span className="font-display text-[17vw] font-extrabold leading-[0.85] tracking-tighter text-white sm:text-[11vw] lg:text-[9.5rem]">
+              STL<span className="text-[#F97316]">.</span>
             </span>
           </div>
+        </div>
 
-          <p className="font-mono text-xs text-zinc-500">
-            © {currentYear} Lautaro Sánchez · Argentina
-          </p>
+        {/* Barra legal final */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 font-mono text-xs text-zinc-500 sm:flex-row">
+          <span>Soluciones Tecnológicas Lautaro</span>
+          <span>© {currentYear} Lautaro Sánchez · Todos los derechos reservados.</span>
         </div>
       </div>
     </footer>

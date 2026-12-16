@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Gift, Heart, Sparkles } from "lucide-react";
+import { ArrowUpRight, Gift, Heart, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import ScrollReveal from "./components/scroll-reveal";
+import HeroParallax, { FloatingHeader } from "./components/hero-parallax";
+import TiltedShowcase from "./components/tilted-showcase";
 import ServicesFlip from "./components/services-flip";
 import ContactSection from "./components/contact-section";
 
 /* ───────────── Datos ───────────── */
 
 const LINKS = {
-  quote: "https://wa.me/5493875094662?text=Hola%20Lautaro%2C%20quiero%20consultar%20por%20un%20plan%20SaaS",
+  quote:
+    "https://wa.me/5493875094662?text=Hola%20Lautaro%2C%20quiero%20consultar%20por%20un%20plan%20SaaS",
   whatsapp: "https://wa.me/5493875094662",
   email: "lautaronsdb@gmail.com",
 };
@@ -140,180 +143,81 @@ const giftCards = [
   },
 ];
 
-/* ───────────── Piezas reutilizables ───────────── */
-
-const focus =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]";
-
 function Container({ children }: { children: ReactNode }) {
-  return <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">{children}</div>;
-}
-
-function LogoSTL({ className }: { className?: string }) {
-  return (
-    <Image
-      src="/logo-stl-v2.png"
-      alt="Logo STL"
-      width={48}
-      height={48}
-      className={`rounded-lg object-cover ${className || "size-8"}`}
-    />
-  );
+  return <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">{children}</div>;
 }
 
 /* ───────────── Secciones ───────────── */
-
-function Header() {
-  const navItems = [
-    ["Propuesta", "#propuesta"],
-    ["Servicios SaaS", "#servicios"],
-    ["Proyectos", "#proyectos"],
-    ["Tarjetas", "#tarjetas"],
-    ["Contacto", "#contacto"],
-  ];
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-[#D8D3C8] bg-[#F6F4EF]/90 backdrop-blur-md">
-      <Container>
-        <div className="flex h-16 items-center justify-between gap-4">
-          <a href="#inicio" className={`flex items-center gap-2.5 ${focus}`}>
-            <LogoSTL className="size-8" />
-            <span className="font-display text-base font-extrabold tracking-tight text-[#141412]">
-              STL
-            </span>
-          </a>
-
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[#5C584F] md:flex">
-            {navItems.map(([label, href]) => (
-              <a key={href} href={href} className={`transition hover:text-[#141412] ${focus}`}>
-                {label}
-              </a>
-            ))}
-          </nav>
-
-          <a
-            href={LINKS.quote}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 rounded-lg bg-[#141412] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#EA580C] ${focus}`}
-          >
-            <span>Cotizar</span>
-            <ArrowUpRight className="size-3.5" />
-          </a>
-        </div>
-
-        <nav className="flex items-center gap-5 overflow-x-auto border-t border-[#E5E0D5] py-2 text-xs font-medium text-[#5C584F] md:hidden">
-          {navItems.map(([label, href]) => (
-            <a key={href} href={href} className="shrink-0 transition hover:text-[#EA580C]">
-              {label}
-            </a>
-          ))}
-        </nav>
-      </Container>
-    </header>
-  );
-}
-
-function Hero() {
-  return (
-    <section
-      id="inicio"
-      className="relative overflow-hidden border-b border-[#2A2926] bg-[#111110] text-white"
-    >
-      <div className="pointer-events-none absolute inset-0 bg-studio-grid" />
-
-      <Container>
-        <div className="relative z-10 py-24 sm:py-32 lg:py-36">
-          <ScrollReveal>
-            <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-zinc-400">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F97316] opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-[#EA580C]" />
-              </span>
-              <span>Lautaro Sánchez · Desarrollo Web & IT</span>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={80}>
-            <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
-              Tecnología que hace vender más a tu negocio,{" "}
-              <span className="text-[#F97316]">sin complicaciones técnicas.</span>
-            </h1>
-          </ScrollReveal>
-
-          <ScrollReveal delay={150}>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Webs rápidas, catálogos con control de stock y redes comerciales bajo{" "}
-              <strong className="font-semibold text-white">modelo SaaS</strong>: un abono mensual
-              con hosting, seguridad, soporte y mejoras continuas incluidas.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal delay={220}>
-            <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <a
-                href={LINKS.quote}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-lg bg-[#EA580C] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#D94E08] ${focus}`}
-              >
-                <span>Hablemos de tu negocio</span>
-                <ArrowUpRight className="size-4" />
-              </a>
-              <a
-                href="#proyectos"
-                className={`inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-zinc-200 transition hover:border-white/40 hover:bg-white/10 hover:text-white ${focus}`}
-              >
-                <span>Ver proyectos</span>
-                <ArrowRight className="size-4" />
-              </a>
-            </div>
-          </ScrollReveal>
-        </div>
-      </Container>
-    </section>
-  );
-}
 
 function ValueProposition() {
   return (
     <section
       id="propuesta"
-      className="scroll-mt-16 border-b border-[#D8D3C8] bg-[#F6F4EF] py-20 sm:py-24"
+      className="scroll-mt-16 bg-[#EDF1F5] pb-24 pt-12 text-[#0B0D10] sm:pb-32 sm:pt-16"
     >
       <Container>
-        <div className="max-w-2xl">
-          <ScrollReveal>
+        {/* Declaración editorial bicolor centrada */}
+        <ScrollReveal>
+          <div className="mx-auto max-w-3xl text-center">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#EA580C]">
               01 / Por qué trabajar conmigo
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#141412] sm:text-4xl">
-              Menos problemas técnicos. Más resultados reales.
+            <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+              Menos problemas técnicos.{" "}
+              <span className="text-[#64748B]">Más resultados reales.</span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#5C584F]">
-              Soy Ingeniero en Software especializado en Redes y Desarrollador Web. Acompaño tu
-              negocio mes a mes para que la tecnología sea tu aliado más fuerte.
-            </p>
-          </ScrollReveal>
-        </div>
+          </div>
+        </ScrollReveal>
+      </Container>
 
-        <div className="mt-12 grid border-y border-[#D8D3C8] md:grid-cols-3 md:divide-x md:divide-[#D8D3C8]">
-          {valuePillars.map(({ num, label, title, text }, i) => (
-            <ScrollReveal key={num} delay={i * 80}>
-              <div
-                className={`py-8 md:px-7 ${i === 0 ? "md:pl-0" : ""} ${
-                  i === 2 ? "md:pr-0" : ""
-                } ${i < 2 ? "border-b border-[#D8D3C8] md:border-b-0" : ""}`}
+      {/* Tira parallax inclinada de proyectos reales */}
+      <TiltedShowcase />
+
+      <Container>
+        {/* Split 2 columnas estilo editorial + pasos */}
+        <div className="mt-10 grid items-start gap-12 border-t border-[#CBD5E1] pt-14 lg:grid-cols-[0.95fr_1.15fr] lg:gap-16">
+          <ScrollReveal direction="left">
+            <div>
+              <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D10] sm:text-3xl">
+                Tecnología diseñada para acompañar tu negocio.
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-[#475569]">
+                Soy Ingeniero en Software especializado en Redes y Desarrollador Web. Acompaño tu
+                negocio mes a mes para que la tecnología sea tu aliado más fuerte.
+              </p>
+
+              <a
+                href={LINKS.quote}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0B0D10] px-7 py-3.5 text-xs font-bold text-white transition hover:bg-[#EA580C]"
               >
-                <span className="font-mono text-xs font-bold text-[#EA580C]">{num}</span>
-                <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#141412] sm:text-[1.65rem]">
-                  {label}
-                </h3>
-                <p className="mt-2 font-display text-sm font-semibold text-[#3A3833]">{title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#5C584F]">{text}</p>
-              </div>
-            </ScrollReveal>
-          ))}
+                <span>Hablemos de tu negocio</span>
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </div>
+          </ScrollReveal>
+
+          <div className="divide-y divide-[#CBD5E1] border-b border-[#CBD5E1]">
+            {valuePillars.map(({ num, label, title, text }, i) => (
+              <ScrollReveal key={num} delay={i * 80}>
+                <div className={`flex items-start gap-5 py-7 ${i === 0 ? "pt-0" : ""}`}>
+                  <span className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border border-[#94A3B8] font-mono text-xs font-bold text-[#EA580C]">
+                    {num}
+                  </span>
+                  <div>
+                    <h4 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D10] sm:text-[1.7rem]">
+                      {label}
+                    </h4>
+                    <p className="mt-1.5 font-display text-sm font-semibold text-[#334155]">
+                      {title}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">{text}</p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </Container>
     </section>
@@ -322,20 +226,20 @@ function ValueProposition() {
 
 function Services() {
   return (
-    <section id="servicios" className="scroll-mt-16 border-b border-[#D8D3C8] bg-[#EFECE6] py-20 sm:py-24">
+    <section id="servicios" className="scroll-mt-16 bg-[#090A0C] py-24 text-white sm:py-32">
       <Container>
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <ScrollReveal>
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#EA580C]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#F97316]">
               02 / Servicios SaaS
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#141412] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
               Qué resolvemos mes a mes
             </h2>
           </ScrollReveal>
 
           <ScrollReveal delay={80}>
-            <span className="inline-block border border-[#D8D3C8] bg-white px-3 py-1.5 font-mono text-xs text-[#5C584F]">
+            <span className="inline-block rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-mono text-xs text-zinc-300">
               MODELO SAAS · TODO INCLUIDO
             </span>
           </ScrollReveal>
@@ -349,59 +253,71 @@ function Services() {
 
 function Portfolio() {
   return (
-    <section id="proyectos" className="scroll-mt-16 border-b border-[#D8D3C8] bg-[#F6F4EF] py-20 sm:py-24">
+    <section id="proyectos" className="scroll-mt-16 bg-[#EDF1F5] py-24 text-[#0B0D10] sm:py-32">
       <Container>
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <ScrollReveal>
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#EA580C]">
               03 / Portafolio
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#141412] sm:text-4xl">
-              Trabajos en producción
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+              Trabajos <span className="text-[#64748B]">en producción</span>
             </h2>
           </ScrollReveal>
 
           <ScrollReveal delay={80}>
-            <span className="inline-block font-mono text-xs text-[#78746A]">
+            <span className="inline-block rounded-full border border-[#CBD5E1] bg-white px-4 py-1.5 font-mono text-xs font-semibold text-[#475569]">
               06 PROYECTOS REALES
             </span>
           </ScrollReveal>
         </div>
 
-        <div className="mt-10 grid gap-7 md:grid-cols-2">
+        <div className="mt-14 grid gap-8 md:grid-cols-2">
           {projects.map(({ num, domain, title, category, text, image, href }, i) => (
-            <ScrollReveal key={title} delay={i * 80}>
+            <ScrollReveal key={title} delay={i * 75}>
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D8D3C8] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#141412] hover:shadow-lg"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#CBD5E1] bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#0B0D10] hover:shadow-xl"
               >
-                <div className="flex items-center justify-between border-b border-[#E5E0D5] bg-[#FAF9F6] px-4 py-2 font-mono text-[11px]">
-                  <span className="text-[#78746A]">
+                <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3 font-mono text-[11px]">
+                  <span className="text-[#64748B]">
                     <strong className="mr-2 text-[#EA580C]">{num}</strong>
                     {domain}
                   </span>
-                  <ArrowUpRight className="size-3.5 text-[#78746A] transition group-hover:text-[#EA580C]" />
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#0B0D10] opacity-70 transition group-hover:text-[#EA580C] group-hover:opacity-100">
+                    Visitar
+                    <ArrowUpRight className="size-3.5" />
+                  </span>
                 </div>
 
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E5E0D5] bg-[#EFECE6]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#E2E8F0]">
                   <Image
                     src={image}
                     alt={`Proyecto: ${title}`}
                     fill
-                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
                   />
                 </div>
 
-                <div className="p-6">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#78746A]">
-                    {category}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-xl font-bold tracking-tight text-[#141412] transition group-hover:text-[#EA580C]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5C584F]">{text}</p>
+                <div className="flex flex-1 flex-col justify-between p-7">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                      {category}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0B0D10] transition group-hover:text-[#EA580C]">
+                      {title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">{text}</p>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between border-t border-[#F1F5F9] pt-4">
+                    <span className="font-mono text-[11px] text-[#64748B]">EN VIVO</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF1F5] px-3.5 py-1.5 text-xs font-bold text-[#0B0D10] transition group-hover:bg-[#EA580C] group-hover:text-white">
+                      Abrir sitio <ArrowUpRight className="size-3.5" />
+                    </span>
+                  </div>
                 </div>
               </a>
             </ScrollReveal>
@@ -416,31 +332,36 @@ function InteractiveCards() {
   return (
     <section
       id="tarjetas"
-      className="scroll-mt-16 border-b border-[#2A2926] bg-[#181816] py-20 text-white sm:py-24"
+      className="relative scroll-mt-16 overflow-hidden border-t border-white/10 bg-[#101216] py-24 text-white sm:py-32"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_50%_0%,rgba(249,115,22,0.12),transparent)]"
+      />
+
       <Container>
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <ScrollReveal>
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#F97316]">
               04 / Pago Único · A Medida
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
               Tarjetas Web Interactivas
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
               La única línea de pago único: regalos digitales con música, acertijos y animaciones
               personalizadas para fechas especiales.
             </p>
           </ScrollReveal>
 
           <ScrollReveal delay={80}>
-            <span className="inline-block border border-[#F97316]/30 bg-[#EA580C]/10 px-3 py-1.5 font-mono text-xs font-semibold text-[#F97316]">
+            <span className="inline-block rounded-full border border-[#F97316]/35 bg-[#EA580C]/15 px-4 py-1.5 font-mono text-xs font-semibold text-[#F97316]">
               PAGO ÚNICO · SIN MENSUALIDAD
             </span>
           </ScrollReveal>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <div className="relative z-10 mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           {giftCards.map(({ num, title, category, description, href, icon: Icon }, i) => {
             const spanClass = i < 2 ? "lg:col-span-3" : "lg:col-span-2";
 
@@ -448,7 +369,7 @@ function InteractiveCards() {
               <ScrollReveal key={title} delay={i * 70} className={spanClass}>
                 <Link
                   href={href}
-                  className="group flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#111110] p-6 transition hover:-translate-y-1 hover:border-[#F97316]/60"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#090A0C]/90 p-7 transition duration-300 hover:-translate-y-1 hover:border-[#F97316]/60"
                 >
                   <div>
                     <div className="flex items-center justify-between">
@@ -458,16 +379,16 @@ function InteractiveCards() {
                         strokeWidth={1.8}
                       />
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-white transition group-hover:text-[#F97316]">
+                    <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-white transition group-hover:text-[#F97316]">
                       {title}
                     </h3>
                     <p className="mt-1 font-mono text-[11px] text-zinc-500">{category}</p>
                     <p className="mt-3 text-sm leading-relaxed text-zinc-400">{description}</p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-3.5 text-xs font-semibold text-[#F97316]">
+                  <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold text-[#F97316]">
                     <span>Pago único</span>
-                    <span className="inline-flex items-center gap-1 transition group-hover:translate-x-1">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#F97316]/30 px-3 py-1 transition group-hover:bg-[#EA580C] group-hover:text-white">
                       Ver demo <ArrowUpRight className="size-3.5" />
                     </span>
                   </div>
@@ -486,9 +407,9 @@ function InteractiveCards() {
 export default function Home() {
   return (
     <>
-      <Header />
+      <FloatingHeader />
       <main>
-        <Hero />
+        <HeroParallax />
         <ValueProposition />
         <Services />
         <Portfolio />
