@@ -19,6 +19,7 @@ interface ServiceItem {
   summary: string;
   billing: string;
   bgImage: string;
+  blurBg?: boolean;
   details: string[];
   previewType: "web" | "stock" | "security" | "nfc";
 }
@@ -64,7 +65,8 @@ const servicesData: ServiceItem[] = [
     summary:
       "Redes Wi-Fi estables, segmentadas y equipos protegidos para que la operación de tu local nunca se frene.",
     billing: "Plan SaaS · Monitoreo y soporte continuo",
-    bgImage: "/proyecto-chidos.png",
+    bgImage: "/bg-redes-seguridad.jpg",
+    blurBg: true,
     details: [
       "Red de clientes aislada de tus cajas y sistemas",
       "Hardening de accesos y copias de seguridad automáticas",
@@ -227,9 +229,17 @@ export default function ServicesFlip() {
                   src={service.bgImage}
                   alt=""
                   fill
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                  className={`object-cover transition-transform duration-700 group-hover:scale-[1.03] ${
+                    service.blurBg ? "scale-105 object-right blur-[3px]" : "object-center"
+                  }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#090A0C]/95 via-[#090A0C]/65 to-[#090A0C]/75" />
+                <div
+                  className={`absolute inset-0 ${
+                    service.blurBg
+                      ? "bg-gradient-to-r from-[#090A0C] via-[#090A0C]/70 to-[#090A0C]/35"
+                      : "bg-gradient-to-r from-[#090A0C]/95 via-[#090A0C]/65 to-[#090A0C]/75"
+                  }`}
+                />
               </div>
 
               <button
