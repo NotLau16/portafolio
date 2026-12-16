@@ -34,17 +34,15 @@ export function FloatingHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
-        <a href="#inicio" className="flex items-center gap-2.5">
+        <a href="#inicio" className="flex items-center">
           <Image
-            src="/logo-stl-v2.png"
-            alt="Logo STL"
-            width={34}
-            height={34}
-            className="size-8 rounded-lg object-cover"
+            src="/logo-stl-transparent.png"
+            alt="STL"
+            width={674}
+            height={274}
+            priority
+            className="h-7 w-auto"
           />
-          <span className="font-display text-base font-extrabold tracking-tight text-white">
-            STL
-          </span>
         </a>
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-zinc-300 md:flex">
@@ -109,37 +107,25 @@ export default function HeroParallax() {
       id="inicio"
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#090A0C] pt-28 text-white"
     >
-      {/* Capa 1: Fondo atmosférico con parallax + zoom lento */}
+      {/* Capa 1: Fondo limpio de estudio con brillo sutil y grilla arquitectónica */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         style={{ transform: `translate3d(0, ${bgShift}px, 0)` }}
       >
-        <div className="animate-hero-zoom relative h-full w-full">
-          <Image
-            src="/hero-bg.png"
-            alt=""
-            fill
-            priority
-            className="object-cover opacity-35"
-          />
-        </div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_20%,rgba(249,115,22,0.16),transparent_65%)]" />
-        <div className="bg-studio-grid absolute inset-0 opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090A0C]/60 via-[#090A0C]/45 to-[#090A0C]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(249,115,22,0.12),transparent_65%)]" />
+        <div className="bg-studio-grid absolute inset-0 opacity-45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#090A0C]/40 via-transparent to-[#090A0C]" />
       </div>
 
-      {/* Capa 2: Tipografía outline gigante detrás del contenido (efecto profundidad TikTok) */}
+      {/* Capa 2: Tipografía outline gigante detrás del contenido (efecto profundidad) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-20 z-10 flex select-none flex-col items-center justify-center overflow-hidden text-center sm:bottom-16"
+        className="pointer-events-none absolute inset-x-0 bottom-28 z-10 flex select-none items-center justify-center overflow-hidden text-center sm:bottom-24"
         style={{ transform: `translate3d(0, -${outlineShift * 0.35}px, 0)` }}
       >
-        <span className="font-display text-[26vw] font-extrabold leading-[0.82] tracking-tighter text-outline-hero sm:text-[20vw] lg:text-[17vw]">
+        <span className="font-display text-[24vw] font-extrabold leading-[0.85] tracking-tighter text-outline-hero sm:text-[18vw] lg:text-[15vw]">
           &lt;STL&gt;
-        </span>
-        <span className="font-display text-[11vw] font-bold uppercase tracking-[0.18em] text-outline-hero sm:text-[7vw]">
-          SOLUCIONES
         </span>
       </div>
 

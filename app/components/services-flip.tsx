@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   Lock,
   Radio,
@@ -317,26 +316,15 @@ export default function ServicesFlip() {
         })}
       </div>
 
-      {/* Sub-banda inferior oscura estilo "Support Beyond Buying and Selling" */}
+      {/* Sub-banda inferior oscura */}
       <div className="mt-16 grid items-center gap-8 pt-4 md:grid-cols-[1.1fr_1fr]">
         <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
           Acompañamiento más allá del lanzamiento.
         </h3>
-        <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-          <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
-            Tu negocio no se queda quieto — nosotros tampoco. Actualizaciones, seguridad, backups y
-            cambios mes a mes incluidos.
-          </p>
-          <a
-            href="https://wa.me/5493875094662?text=Hola%20Lautaro%2C%20quiero%20consultar%20por%20un%20plan%20SaaS"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold text-[#090A0C] transition hover:bg-[#F97316] hover:text-white"
-          >
-            <span>Hablemos</span>
-            <ArrowUpRight className="size-3.5" />
-          </a>
-        </div>
+        <p className="max-w-md text-sm leading-relaxed text-zinc-400">
+          Tu negocio no se queda quieto — nosotros tampoco. Actualizaciones, seguridad, backups y
+          cambios mes a mes incluidos.
+        </p>
       </div>
     </div>
   );

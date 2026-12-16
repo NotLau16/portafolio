@@ -260,20 +260,15 @@ export default function ContactSection() {
           </ScrollReveal>
         </div>
 
-        {/* Logotipo gigante de ancho completo al pie (estilo TikTok FIND) */}
-        <div className="mt-20 select-none overflow-hidden border-t border-white/10 pt-10 text-center">
-          <div className="flex items-center justify-center gap-4 sm:gap-6">
-            <Image
-              src="/logo-stl-v2.png"
-              alt="Logo STL"
-              width={96}
-              height={96}
-              className="size-12 rounded-2xl object-cover sm:size-20"
-            />
-            <span className="font-display text-[17vw] font-extrabold leading-[0.85] tracking-tighter text-white sm:text-[11vw] lg:text-[9.5rem]">
-              STL<span className="text-[#F97316]">.</span>
-            </span>
-          </div>
+        {/* Logotipo STL limpio al pie */}
+        <div className="mt-20 select-none border-t border-white/10 pt-12 text-center">
+          <Image
+            src="/logo-stl-transparent.png"
+            alt="STL"
+            width={674}
+            height={274}
+            className="mx-auto h-16 w-auto sm:h-24"
+          />
         </div>
 
         {/* Barra legal final */}
