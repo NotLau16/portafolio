@@ -35,14 +35,16 @@ h3,
 
 .text-outline-service {
   color: transparent;
-  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.42);
-  transition: color 0.35s ease, -webkit-text-stroke 0.35s ease;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.52);
+  transition: color 0.3s ease, -webkit-text-fill-color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
 }
 
 .group:hover .text-outline-service,
 .service-active .text-outline-service {
   color: #ffffff;
-  -webkit-text-stroke: 0px transparent;
+  -webkit-text-fill-color: #ffffff;
+  -webkit-text-stroke: 1.25px #ffffff;
 }
 
 /* Subtle architectural grid */

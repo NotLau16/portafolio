@@ -64,7 +64,7 @@ const servicesData: ServiceItem[] = [
     summary:
       "Redes Wi-Fi estables, segmentadas y equipos protegidos para que la operación de tu local nunca se frene.",
     billing: "Plan SaaS · Monitoreo y soporte continuo",
-    bgImage: "/hero-bg.png",
+    bgImage: "/proyecto-chidos.png",
     details: [
       "Red de clientes aislada de tus cajas y sistemas",
       "Hardening de accesos y copias de seguridad automáticas",
@@ -216,20 +216,20 @@ export default function ServicesFlip() {
                 isOpen ? "service-active bg-[#121317]" : "hover:bg-[#101114]"
               }`}
             >
-              {/* Fondo fotográfico revelado al pasar el cursor o abrir */}
+              {/* Captura real del proyecto revelada al pasar el cursor o abrir */}
               <div
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-                  isOpen ? "opacity-25" : "opacity-0 group-hover:opacity-20"
+                  isOpen ? "opacity-40" : "opacity-0 group-hover:opacity-45"
                 }`}
               >
                 <Image
                   src={service.bgImage}
                   alt=""
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#090A0C] via-[#090A0C]/80 to-[#090A0C]/90" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#090A0C]/95 via-[#090A0C]/65 to-[#090A0C]/75" />
               </div>
 
               <button
